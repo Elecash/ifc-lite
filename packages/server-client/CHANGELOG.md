@@ -1,5 +1,23 @@
 # @ifc-lite/server-client
 
+## 6.3.0
+
+### Minor Changes
+
+- [#12771](https://github.com/LTplus-AG/ifc-lite/pull/12771) [`ab4b240`](https://github.com/LTplus-AG/ifc-lite/commit/ab4b24066b1ae4e6f40922ed999a33538c7d5a62) Thanks [@petruconduraru](https://github.com/petruconduraru)! - Add `Drawing2D.annotationTexts`, a channel for authored `IfcAnnotation` text (content, height, baseline direction and box alignment). `exportToSVG` writes it as the `annotation-text` layer and `exportToDXF` as TEXT on `IFC-ANNOTATION-TEXT`; `createAnnotationTextLayer` is the shared SVG writer. The viewer fills the channel from the labels the drawing canvas already paints, so its SVG and DXF exports now carry them.
+  Add `Drawing2D.annotationFills`, a channel for authored `IfcAnnotationFillArea` regions: an outer boundary with its holes and a style that is a solid colour, hatch lines (angle and spacing) or none. `exportToSVG` writes it as the `annotation-fill` layer (a hatch is one path filled by a pattern) and `exportToDXF` as closed polylines on `IFC-ANNOTATION-FILL`; `createAnnotationFillLayer` is the shared SVG writer. The viewer fills the channel from the regions the drawing canvas already paints.
+  
+  The symbolic extraction now says what a fill's style is: `SymbolicFillArea.style` is `none` (no usable `IfcFillAreaStyle`, drawn as its outline), `solid` (an `IfcColourRgb` or `IfcDraughtingPreDefinedColour`, pure black included) or `hatch` (`IfcFillAreaStyleHatching`, with its angle in radians in the plan frame of the ring (the annotation's placement rotation included), the perpendicular line spacing in metres, the line colour from `HatchLineAppearance` and, from an `IfcColour` beside the hatching, the `background_rgba` painted under the lines: IFC defines that colour as the hatching's background). `StartOfNextHatchLine` may be an `IfcVector` directly or its repeat-factor wrapper. A hatched fill used to arrive as opaque black and a deliberate solid black was indistinguishable from no style. The wasm `SymbolicFillArea` gains `hasSolid`, `hasBackground` and `backgroundR`/`G`/`B`/`A`. The server's symbolic and JSON response caches move to `-symbolic-v5` and `-json-v8`, so each file is parsed once more on its next request. A mirrored (flipped) plan turns its hatch lines with the region, the exports carry authored annotations but not grid tags ([#12776](https://github.com/LTplus-AG/ifc-lite/issues/12776)), the canvas anchors text like the exports, and the SVG hatch pattern is phased from the region's first boundary point like the canvas. DXF text height follows `coordinateTransform`'s scale. `AnnotationFillStyle` hatch gains an optional `background`.
+
+### Patch Changes
+
+- [#12974](https://github.com/LTplus-AG/ifc-lite/pull/12974) [`93a1eca`](https://github.com/LTplus-AG/ifc-lite/commit/93a1ecaf4d2a8d115299dda99694d161168cc9c1) Thanks [@louistrue](https://github.com/louistrue)! - Enable package tree-shaking metadata and lazy loaders:
+  - Export `isRenderablePointCloud` and `loadCompactPages` from `@ifc-lite/renderer/core`, lazily upgrade point-cloud/deviation collaborators when the root entry is imported, and declare `sideEffects` metadata.
+  - Load generated IFC schema tables on demand through the async `@ifc-lite/data` getters. Synchronous descendant queries retain the compressed entity tables and decode them on first use.
+  - Dynamically import `jszip` in `@ifc-lite/parser`'s `.ifczip` reader only when zip archives are opened.
+  - Split `emptyFilterGroup` into a pure leaf module in `@ifc-lite/rules`.
+  - Declare `"sideEffects"` metadata across published workspace packages so bundlers can tree-shake unused re-exports.
+
 ## 6.2.2
 
 ### Patch Changes

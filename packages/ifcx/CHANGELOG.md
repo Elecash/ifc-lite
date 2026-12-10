@@ -1,5 +1,15 @@
 # @ifc-lite/ifcx
 
+## 4.8.2
+
+### Patch Changes
+
+- [#13188](https://github.com/LTplus-AG/ifc-lite/pull/13188) [`08ca21d`](https://github.com/LTplus-AG/ifc-lite/commit/08ca21d119cb93d26516d854367f03f339f8ce04) Thanks [@louistrue](https://github.com/louistrue)! - Prepare the internal IFCX evaluator seam and detect stale parametric bake stamps using the composed inputs hash.
+- Updated dependencies [[`da541c6`](https://github.com/LTplus-AG/ifc-lite/commit/da541c688eab844da905585e256757ba95fd0df4), [`6471664`](https://github.com/LTplus-AG/ifc-lite/commit/6471664175db76e0f006123be8a2f660d28cd2aa), [`93a1eca`](https://github.com/LTplus-AG/ifc-lite/commit/93a1ecaf4d2a8d115299dda99694d161168cc9c1), [`64e223b`](https://github.com/LTplus-AG/ifc-lite/commit/64e223b12ee4742c770c2db24cd2e9223f4868a8), [`717dd96`](https://github.com/LTplus-AG/ifc-lite/commit/717dd968dec141894f2ff9872ebd21114e34f1d7), [`a44716c`](https://github.com/LTplus-AG/ifc-lite/commit/a44716c3ec0aed90b2dec4f60728578a865add10), [`3d09589`](https://github.com/LTplus-AG/ifc-lite/commit/3d09589346142e95cd25ae8d6a4e25188602c858)]:
+  - @ifc-lite/data@7.2.1
+  - @ifc-lite/mutations@5.0.0
+  - @ifc-lite/pointcloud@0.16.1
+
 ## 4.8.1
 
 ### Patch Changes
